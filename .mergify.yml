@@ -1,0 +1,10 @@
+pull_request_rules:
+  - name: approve documentation changes
+    conditions:
+      - base = main
+      - files ~= ^docs/
+      - -files ~= ^(?!docs/)
+    actions:
+      review:
+        type: APPROVE
+        message: Documentation only, approved.
